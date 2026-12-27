@@ -16,7 +16,10 @@ jobs:
           distribution: temurin
           java-version: '17'
 
-      - uses: android-actions/setup-android@v3
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v4
+        with:
+          log-accepted-android-sdk-licenses: 'false'
 
       - name: Install Android SDK
         run: sdkmanager "platforms;android-35" "build-tools;35.0.0"
@@ -28,8 +31,7 @@ jobs:
           echo "$GITHUB_WORKSPACE/gradle-8.9/bin" >> "$GITHUB_PATH"
 
       - name: Extract Android project
-        run: |
-          unzip MY_WORK_MANAGER_ANDROID.zip -d android-project
+        run: unzip MY_WORK_MANAGER_ANDROID.zip -d android-project
 
       - name: Build APK
         run: |
